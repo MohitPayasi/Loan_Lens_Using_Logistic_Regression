@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Default Prediction</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; }
+        form { background: white; padding: 20px; width: 500px; margin: auto; }
+        input, select { width: 100%; padding: 8px; margin: 6px 0; }
+        button { padding: 10px; background: #007BFF; color: white; border: none; }
+        h2 { text-align: center; }
+		#prediction { color: #e90404; }
+		#probability { color: #03892e; }
+    </style>
+</head>
+<body>
+
+<h2>Loan Default Prediction</h2>
+
+<form method="POST">
+	<input type="number" step="any" name="Age" placeholder="Age"  required>
+    <input type="number" step="any" name="Income" placeholder="Income" required>
+    <input type="number" step="any" name="LoanAmount" placeholder="Loan Amount" required>
+    <input type="number" step="any" name="CreditScore" placeholder="Credit Score" required>
+    <input type="number" step="any" name="MonthsEmployed" placeholder="Months Employed" required>
+    <input type="number" step="any" name="NumCreditLines" placeholder="Number of Credit Lines" required>
+    <input type="number" step="any" name="InterestRate" placeholder="Interest Rate" required>
+    <input type="number" step="any" name="LoanTerm" placeholder="Loan Term" required>
+    <input type="number" step="any" name="DTIRatio" placeholder="DTI Ratio" required>
+
+    <select name="Education">
+        <option value="high school">high school</option>
+        <option value="bachelor's">bachelor's</option>
+        <option value="master's">master's</option>
+        <option value="phd">phd</option>
+    </select>
+
+    <select name="EmploymentType">
+        <option value="part-time">part-time</option>
+        <option value="unemployed">unemployed</option>
+        <option value="self-employed">self-employed</option>
+		<option value="full-time">full-time</option>
+    </select>
+
+    <select name="MaritalStatus">
+        <option value="single">Single</option>
+        <option value="married">Married</option>
+    </select>
+
+    <select name="HasMortgage">
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select>
+
+    <select name="HasDependents">
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select>
+
+    <select name="LoanPurpose">
+        <option value="home">Home</option>
+        <option value="car">Car</option>
+        <option value="education">Education</option>
+        <option value="business">Business</option>
+    </select>
+
+    <select name="HasCoSigner">
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select>
+
+    <button type="submit">Predict</button>
+</form>
+
+{% if prediction is not none %}
+    <h3 style="text-align:center;">
+        Default Prediction: <span id="prediction">{{ "YES" if prediction==1 else "NO" }}</span> <br>
+        Probability: <span id="probability">{{ probability }}</span>
+    </h3>
+{% endif %}
+
+</body>
+</html>
